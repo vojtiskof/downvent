@@ -1,0 +1,21 @@
+# Unreal Engine generated / cache folders
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.idea/
+.vscode/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.log
+*.tmp
+
+# Local backups / raw uncropped captures
+dropper_projekt.zip
+Docs/images/editor_*.png

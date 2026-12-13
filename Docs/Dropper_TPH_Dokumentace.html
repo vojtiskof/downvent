@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Downvent – Dokumentace projektu (KIT/TPH)</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 16mm 16mm 16mm 16mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family:
+          "Segoe UI",
+          Calibri,
+          -apple-system,
+          BlinkMacSystemFont,
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        font-size: 9.8pt;
+        line-height: 1.5;
+        color: #111827;
+        background: #ffffff;
+      }
+
+      /* Hlavička dokumentu – čistý akademický styl bez bannerů */
+      .doc-header {
+        border-bottom: 1.5pt solid #111827;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+
+      .doc-course {
+        font-size: 8.8pt;
+        color: #4b5563;
+        letter-spacing: 0.3px;
+        margin-bottom: 4px;
+      }
+
+      .doc-title {
+        font-size: 22pt;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 2px 0;
+        line-height: 1.15;
+      }
+
+      .doc-subtitle {
+        font-size: 10.5pt;
+        color: #374151;
+        margin: 0 0 8px 0;
+      }
+
+      .doc-authors {
+        font-size: 9.5pt;
+        color: #111827;
+        margin: 0;
+      }
+
+      /* Nadpisy */
+      h2 {
+        font-size: 12pt;
+        font-weight: 700;
+        color: #111827;
+        border-bottom: 0.75pt solid #d1d5db;
+        padding-bottom: 3px;
+        margin: 16px 0 8px 0;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      h3 {
+        font-size: 10pt;
+        font-weight: 700;
+        color: #111827;
+        margin: 10px 0 3px 0;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      p {
+        margin: 0 0 8px 0;
+        text-align: justify;
+      }
+
+      ul {
+        margin: 4px 0 10px 0;
+        padding-left: 18px;
+      }
+
+      li {
+        margin-bottom: 4px;
+        text-align: justify;
+      }
+
+      code {
+        font-family: Consolas, "Cascadia Code", monospace;
+        font-size: 8.6pt;
+        color: #111827;
+        background: #f3f4f6;
+        padding: 0 3px;
+        border-radius: 2px;
+      }
+
+      /* Tabulky */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0 12px 0;
+        font-size: 9pt;
+        break-inside: avoid;
+      }
+
+      th {
+        background: #f3f4f6;
+        color: #111827;
+        font-weight: 700;
+        text-align: left;
+        padding: 5px 8px;
+        border: 0.75pt solid #9ca3af;
+      }
+
+      td {
+        padding: 5px 8px;
+        border: 0.75pt solid #d1d5db;
+        vertical-align: top;
+      }
+
+      /* Mřížky pro obrázky a nákresy */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 8px 0 10px 0;
+      }
+
+      .three-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+        margin: 8px 0 10px 0;
+      }
+
+      .figure {
+        border: 0.75pt solid #d1d5db;
+        padding: 7px;
+        background: #ffffff;
+        text-align: center;
+        break-inside: avoid;
+      }
+
+      .figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .figure svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .caption {
+        margin-top: 5px;
+        font-size: 8.3pt;
+        color: #4b5563;
+        line-height: 1.35;
+        text-align: left;
+      }
+
+      .test-entry {
+        margin-bottom: 9px;
+        break-inside: avoid;
+      }
+
+      .test-entry p {
+        margin: 0 0 3px 0;
+      }
+
+      .git-ref {
+        font-family: Consolas, monospace;
+        font-size: 9.2pt;
+        color: #111827;
+        background: #f3f4f6;
+        border: 0.75pt solid #d1d5db;
+        padding: 6px 10px;
+        display: inline-block;
+        margin: 4px 0 6px 0;
+      }
+
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ZÁKLADNÍ ÚDAJE -->
+    <header class="doc-header">
+      <div class="doc-course">KIT/TPH – Tvorba počítačových her (2026/27)</div>
+      <h1 class="doc-title">Downvent</h1>
+      <div class="doc-subtitle">Dokumentace semestrálního projektu</div>
+      <p class="doc-authors">
+        <strong>Tvůrci:</strong> Vojtěch Honzíček, Zdeněk Pešek, Samuel Mader
+      </p>
+    </header>
+
+    <!-- 1. NÁVRH PROJEKTU -->
+    <h2>1. Návrh projektu</h2>
+    <p>
+      Projekt <strong>Downvent</strong> vychází z konceptu 2D vertikální arkády
+      <em>Downwell</em>, který převádí do 3D prostoru z pohledu první osoby.
+      Hráč sestupuje volným pádem svislou válcovou šachtou a v omezeném dohledu
+      daném mlhou reaguje na generované překážky a nepřátele.
+    </p>
+    <p>
+      Geometrie prostředí i překážek byla navržena modulárně s cílem
+      minimalizovat nároky na ruční modelování. Základní segment šachty tvoří
+      dutý válec o vnitřním průměru 15 m a výšce 10 m. Všechny statické překážky
+      sdílejí souřadný počátek (pivot) na podélné ose válce, což umožňuje jejich
+      umísťování pouhou náhodnou rotací kolem svislé osy <em>Z</em>
+      bez nutnosti složitějších souřadnicových transformací.
+    </p>
+
+    <!-- Nákresy (monochromatická technická schémata) -->
+    <div class="two-col">
+      <div class="figure">
+        <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="shaft-inner">
+              <circle cx="95" cy="112" r="63" />
+            </clipPath>
+          </defs>
+          <rect width="360" height="220" fill="#ffffff" />
+
+          <!-- Půdorys šachty -->
+          <text
+            x="95"
+            y="18"
+            font-size="10.5"
+            font-weight="700"
+            fill="#111827"
+            text-anchor="middle"
+          >
+            Půdorys šachty (Ø 15 m)
+          </text>
+          <circle
+            cx="95"
+            cy="112"
+            r="70"
+            fill="#d1d5db"
+            stroke="#111827"
+            stroke-width="1.5"
+          />
+          <circle
+            cx="95"
+            cy="112"
+            r="63"
+            fill="#f9fafb"
+            stroke="#111827"
+            stroke-width="1.2"
+          />
+
+          <!-- Překážky oříznuté přesně na vnitřní průměr šachty -->
+          <g clip-path="url(#shaft-inner)">
+            <!-- Římsa (Ledge) -->
+            <path
+              d="M 95 49 A 63 63 0 0 1 153 86 L 122 100 A 29 29 0 0 0 95 83 Z"
+              fill="#9ca3af"
+              stroke="#111827"
+              stroke-width="1.2"
+            />
+            <text
+              x="115"
+              y="75"
+              font-size="8.5"
+              font-weight="700"
+              fill="#111827"
+              text-anchor="middle"
+            >
+              Římsa
+            </text>
+
+            <!-- Trám / Větrák -->
+            <rect
+              x="20"
+              y="138"
+              width="150"
+              height="12"
+              fill="#374151"
+              stroke="#111827"
+              stroke-width="1"
+              transform="rotate(-18 95 144)"
+            />
+            <text
+              x="95"
+              y="147"
+              font-size="8"
+              font-weight="700"
+              fill="#ffffff"
+              text-anchor="middle"
+              transform="rotate(-18 95 144)"
+            >
+              Trám / Větrák
+            </text>
+          </g>
+
+          <!-- Středový pivot -->
+          <circle cx="95" cy="112" r="3.2" fill="#111827" />
+          <text
+            x="95"
+            y="103"
+            font-size="8.2"
+            font-weight="700"
+            fill="#111827"
+            text-anchor="middle"
+          >
+            Pivot (0, 0)
+          </text>
+          <text
+            x="95"
+            y="204"
+            font-size="8.2"
+            fill="#4b5563"
+            text-anchor="middle"
+          >
+            Náhodná rotace Yaw 0°–360°
+          </text>
+
+          <!-- Dělicí čára -->
+          <line
+            x1="186"
+            y1="12"
+            x2="186"
+            y2="208"
+            stroke="#d1d5db"
+            stroke-dasharray="3 3"
+          />
+
+          <!-- Bokorys generátoru -->
+          <text
+            x="275"
+            y="18"
+            font-size="10.5"
+            font-weight="700"
+            fill="#111827"
+            text-anchor="middle"
+          >
+            Generování segmentů
+          </text>
+          <rect
+            x="228"
+            y="30"
+            width="94"
+            height="24"
+            fill="#f3f4f6"
+            stroke="#9ca3af"
+            stroke-dasharray="3 2"
+          />
+          <text
+            x="275"
+            y="45"
+            font-size="7.8"
+            fill="#4b5563"
+            text-anchor="middle"
+          >
+            Dealokace (&gt; 60 m nad)
+          </text>
+
+          <rect
+            x="228"
+            y="58"
+            width="94"
+            height="34"
+            fill="#ffffff"
+            stroke="#111827"
+            stroke-width="1.2"
+          />
+          <circle cx="275" cy="72" r="6" fill="#111827" />
+          <text
+            x="275"
+            y="74.5"
+            font-size="7"
+            font-weight="700"
+            fill="#ffffff"
+            text-anchor="middle"
+          >
+            P
+          </text>
+          <line
+            x1="275"
+            y1="79"
+            x2="275"
+            y2="96"
+            stroke="#111827"
+            stroke-width="1.3"
+          />
+          <polygon points="272,93 278,93 275,98" fill="#111827" />
+
+          <rect
+            x="228"
+            y="92"
+            width="94"
+            height="36"
+            fill="#ffffff"
+            stroke="#111827"
+            stroke-width="1.2"
+          />
+          <rect x="236" y="106" width="32" height="6" fill="#6b7280" />
+          <text
+            x="275"
+            y="103"
+            font-size="7.5"
+            fill="#374151"
+            text-anchor="middle"
+          >
+            10m sekce + krystal
+          </text>
+
+          <rect
+            x="228"
+            y="128"
+            width="94"
+            height="36"
+            fill="#ffffff"
+            stroke="#111827"
+            stroke-width="1.2"
+          />
+          <circle cx="295" cy="144" r="5" fill="#4b5563" />
+          <text
+            x="275"
+            y="158"
+            font-size="7.5"
+            fill="#374151"
+            text-anchor="middle"
+          >
+            Překážka / dron
+          </text>
+
+          <rect
+            x="228"
+            y="168"
+            width="94"
+            height="24"
+            fill="#f3f4f6"
+            stroke="#111827"
+            stroke-dasharray="3 2"
+          />
+          <text
+            x="275"
+            y="183"
+            font-size="7.8"
+            font-weight="700"
+            fill="#111827"
+            text-anchor="middle"
+          >
+            Spawn (+60 m pod)
+          </text>
+        </svg>
+        <div class="caption">
+          <strong>Obr. 1:</strong> Schéma válcové šachty (průměr 15 m) se
+          středovým pivotem překážek a posuvným oknem generování.
+        </div>
+      </div>
+
+      <div class="figure">
+        <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="220" fill="#ffffff" />
+          <text
+            x="180"
+            y="18"
+            font-size="10.5"
+            font-weight="700"
+            fill="#111827"
+            text-anchor="middle"
+          >
+            Princip bezpečné zóny (BP_SafeZone)
+          </text>
+
+          <!-- Boční řez -->
+          <rect
+            x="26"
+            y="32"
+            width="140"
+            height="106"
+            fill="#f9fafb"
+            stroke="#4b5563"
+            stroke-dasharray="4 3"
+          />
+          <text
+            x="96"
+            y="49"
+            font-size="8.2"
+            font-weight="700"
+            fill="#111827"
+            text-anchor="middle"
+          >
+            Zpomalovací zóna (22 m)
+          </text>
+          <text
+            x="96"
+            y="63"
+            font-size="7.8"
+            fill="#4b5563"
+            text-anchor="middle"
+          >
+            Dilatace 0,55× • Limit 700 cm/s
+          </text>
+          <circle cx="96" cy="92" r="8" fill="#111827" />
+          <text
+            x="96"
+            y="94.5"
+            font-size="7"
+            font-weight="700"
+            fill="#ffffff"
+            text-anchor="middle"
+          >
+            P
+          </text>
+          <line
+            x1="96"
+            y1="102"
+            x2="96"
+            y2="124"
+            stroke="#111827"
+            stroke-width="1.4"
+          />
+          <polygon points="93,121 99,121 96,127" fill="#111827" />
+
+          <rect
+            x="22"
+            y="138"
+            width="148"
+            height="12"
+            fill="#e5e7eb"
+            stroke="#111827"
+            stroke-width="1.2"
+          />
+          <line
+            x1="59"
+            y1="138"
+            x2="59"
+            y2="150"
+            stroke="#111827"
+            stroke-width="1"
+          />
+          <line
+            x1="96"
+            y1="138"
+            x2="96"
+            y2="150"
+            stroke="#111827"
+            stroke-width="1"
+          />
+          <line
+            x1="133"
+            y1="138"
+            x2="133"
+            y2="150"
+            stroke="#111827"
+            stroke-width="1"
+          />
+          <text
+            x="96"
+            y="168"
+            font-size="8"
+            fill="#374151"
+            text-anchor="middle"
+          >
+            Průlet jedním ze 4 kvadrantů
+          </text>
+          <text
+            x="96"
+            y="181"
+            font-size="8"
+            fill="#4b5563"
+            text-anchor="middle"
+          >
+            → aplikace upgradu a návrat rychlosti
+          </text>
+
+          <!-- Pohled shora -->
+          <text
+            x="268"
+            y="38"
+            font-size="9"
+            font-weight="700"
+            fill="#111827"
+            text-anchor="middle"
+          >
+            Pohled shora (výběr upgradu)
+          </text>
+          <path
+            d="M 268 114 L 268 54 A 60 60 0 0 1 328 114 Z"
+            fill="#f3f4f6"
+            stroke="#111827"
+            stroke-width="1.2"
+          />
+          <path
+            d="M 268 114 L 328 114 A 60 60 0 0 1 268 174 Z"
+            fill="#e5e7eb"
+            stroke="#111827"
+            stroke-width="1.2"
+          />
+          <path
+            d="M 268 114 L 268 174 A 60 60 0 0 1 208 114 Z"
+            fill="#d1d5db"
+            stroke="#111827"
+            stroke-width="1.2"
+          />
+          <path
+            d="M 268 114 L 208 114 A 60 60 0 0 1 268 54 Z"
+            fill="#f9fafb"
+            stroke="#111827"
+            stroke-width="1.2"
+          />
+          <text
+            x="296"
+            y="92"
+            font-size="8"
+            font-weight="700"
+            fill="#111827"
+            text-anchor="middle"
+          >
+            Upgrade 1
+          </text>
+          <text
+            x="296"
+            y="142"
+            font-size="8"
+            font-weight="700"
+            fill="#111827"
+            text-anchor="middle"
+          >
+            Upgrade 2
+          </text>
+          <text
+            x="240"
+            y="142"
+            font-size="8"
+            font-weight="700"
+            fill="#111827"
+            text-anchor="middle"
+          >
+            Upgrade 3
+          </text>
+          <text
+            x="240"
+            y="92"
+            font-size="8"
+            font-weight="700"
+            fill="#111827"
+            text-anchor="middle"
+          >
+            Upgrade 4
+          </text>
+          <text
+            x="268"
+            y="196"
+            font-size="8"
+            fill="#4b5563"
+            text-anchor="middle"
+          >
+            Interval výskytu: ~95–180 m
+          </text>
+        </svg>
+        <div class="caption">
+          <strong>Obr. 2:</strong> Geometrie a brzdný rozsah zóny
+          <code>BP_SafeZone</code> pro výběr jednoho ze čtyř náhodných
+          vylepšení.
+        </div>
+      </div>
+    </div>
+
+    <div class="figure" style="margin-bottom: 10px">
+      <svg viewBox="0 0 720 88" xmlns="http://www.w3.org/2000/svg">
+        <rect width="720" height="88" fill="#ffffff" />
+        <rect
+          x="14"
+          y="20"
+          width="116"
+          height="46"
+          fill="#f9fafb"
+          stroke="#111827"
+          stroke-width="1.2"
+        />
+        <text
+          x="72"
+          y="39"
+          font-size="8.8"
+          font-weight="700"
+          fill="#111827"
+          text-anchor="middle"
+        >
+          1. Volný pád
+        </text>
+        <text x="72" y="53" font-size="7.6" fill="#4b5563" text-anchor="middle">
+          Pohyb WASD, akcelerace
+        </text>
+
+        <line
+          x1="130"
+          y1="43"
+          x2="152"
+          y2="43"
+          stroke="#111827"
+          stroke-width="1.2"
+        />
+        <polygon points="149,39.5 156,43 149,46.5" fill="#111827" />
+
+        <rect
+          x="156"
+          y="20"
+          width="124"
+          height="46"
+          fill="#f9fafb"
+          stroke="#111827"
+          stroke-width="1.2"
+        />
+        <text
+          x="218"
+          y="39"
+          font-size="8.8"
+          font-weight="700"
+          fill="#111827"
+          text-anchor="middle"
+        >
+          2. Gunboots a Stomp
+        </text>
+        <text
+          x="218"
+          y="53"
+          font-size="7.6"
+          fill="#4b5563"
+          text-anchor="middle"
+        >
+          Brzdění pádu, eliminace dronů
+        </text>
+
+        <line
+          x1="280"
+          y1="43"
+          x2="302"
+          y2="43"
+          stroke="#111827"
+          stroke-width="1.2"
+        />
+        <polygon points="299,39.5 306,43 299,46.5" fill="#111827" />
+
+        <rect
+          x="306"
+          y="20"
+          width="124"
+          height="46"
+          fill="#f9fafb"
+          stroke="#111827"
+          stroke-width="1.2"
+        />
+        <text
+          x="368"
+          y="39"
+          font-size="8.8"
+          font-weight="700"
+          fill="#111827"
+          text-anchor="middle"
+        >
+          3. Krystaly a štít
+        </text>
+        <text
+          x="368"
+          y="53"
+          font-size="7.6"
+          fill="#4b5563"
+          text-anchor="middle"
+        >
+          +1 náboj, 10 ks = +1 štít
+        </text>
+
+        <line
+          x1="430"
+          y1="43"
+          x2="452"
+          y2="43"
+          stroke="#111827"
+          stroke-width="1.2"
+        />
+        <polygon points="449,39.5 456,43 449,46.5" fill="#111827" />
+
+        <rect
+          x="456"
+          y="20"
+          width="116"
+          height="46"
+          fill="#f9fafb"
+          stroke="#111827"
+          stroke-width="1.2"
+        />
+        <text
+          x="514"
+          y="39"
+          font-size="8.8"
+          font-weight="700"
+          fill="#111827"
+          text-anchor="middle"
+        >
+          4. SafeZone
+        </text>
+        <text
+          x="514"
+          y="53"
+          font-size="7.6"
+          fill="#4b5563"
+          text-anchor="middle"
+        >
+          Výběr 1 z 12 upgradů
+        </text>
+
+        <line
+          x1="572"
+          y1="43"
+          x2="594"
+          y2="43"
+          stroke="#111827"
+          stroke-width="1.2"
+        />
+        <polygon points="591,39.5 598,43 591,46.5" fill="#111827" />
+
+        <rect
+          x="598"
+          y="20"
+          width="108"
+          height="46"
+          fill="#f9fafb"
+          stroke="#111827"
+          stroke-width="1.2"
+        />
+        <text
+          x="652"
+          y="39"
+          font-size="8.8"
+          font-weight="700"
+          fill="#111827"
+          text-anchor="middle"
+        >
+          5. Ukončení běhu
+        </text>
+        <text
+          x="652"
+          y="53"
+          font-size="7.6"
+          fill="#4b5563"
+          text-anchor="middle"
+        >
+          Hloubka + krystaly × 5
+        </text>
+      </svg>
+      <div class="caption">
+        <strong>Obr. 3:</strong> Základní herní smyčka hry Downvent.
+      </div>
+    </div>
+
+    <!-- Screenshoty z aplikace -->
+    <div class="two-col">
+      <div class="figure">
+        <img src="images/menu.png" alt="Úvodní obrazovka hry Downvent" />
+        <div class="caption">
+          <strong>Obr. 4:</strong> Úvodní obrazovka (<code>WBP_MainMenu</code>)
+          se statistikami uloženými v <code>BP_DropperSave</code>.
+        </div>
+      </div>
+      <div class="figure">
+        <img
+          src="images/gameplay_hud.png"
+          alt="Pohled během pádu šachtou s HUD"
+        />
+        <div class="caption">
+          <strong>Obr. 5:</strong> Průlet šachtou – indikace hloubky, munice,
+          krystalů a středový zaměřovač.
+        </div>
+      </div>
+    </div>
+
+    <div class="three-col">
+      <div class="figure">
+        <img src="images/shaft_section.png" alt="Segment šachty" />
+        <div class="caption">
+          <strong>Obr. 6:</strong> Modulární segment šachty
+          (<code>SM_ShaftSection</code>).
+        </div>
+      </div>
+      <div class="figure">
+        <img src="images/drone.png" alt="Model drona" />
+        <div class="caption">
+          <strong>Obr. 7:</strong> Model autonomního drona
+          (<code>SM_Drone</code>).
+        </div>
+      </div>
+      <div class="figure">
+        <img src="images/gem.png" alt="Model krystalu" />
+        <div class="caption">
+          <strong>Obr. 8:</strong> Sběratelný krystal
+          (<code>SM_GemCrystal</code>).
+        </div>
+      </div>
+    </div>
+
+    <p>
+      <strong>Externí zdroje a nástroje:</strong> Textury kamenné zdi a skály
+      pocházejí z databáze <em>Poly Haven</em> (licence CC0 –
+      <em>Stacked Stone Wall</em>, <em>Dark Rock</em>), doplňkové průmyslové
+      prvky z balíčku <em>Kenney Factory Kit</em> (CC0). Geometrie šachty,
+      překážek a krystalů byla vygenerována vlastními Python skripty v adresáři
+      <code>SourceArt/Meshes/</code>, zvukové efekty a smyčky pak syntézním
+      skriptem v <code>SourceArt/Audio/</code>.
+    </p>
+
+    <!-- 2. ČAS VYPRACOVÁNÍ -->
+    <h2>2. Předpokládaný a skutečný čas vypracování</h2>
+    <p>
+      Původní odhad časové náročnosti činil <strong>24 hodin</strong> práce
+      celého týmu. Skutečný rozsah prací dosáhl přibližně
+      <strong>42 hodin</strong>. Navýšení oproti odhadu bylo způsobeno především
+      laděním detekce kolizí při vysokých pádových rychlostech, implementací
+      stavového automatu drona, vyvážením sady 12 upgradů a následnými úpravami
+      na základě zpětné vazby z testování.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 45%">Etapa vývoje</th>
+          <th style="width: 14%">Odhad</th>
+          <th style="width: 15%">Skutečnost</th>
+          <th style="width: 26%">Poznámka</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Návrh konceptu, geometrie šachty a pohyb hráče</td>
+          <td>5 h</td>
+          <td>7 h</td>
+          <td>Ladění akcelerace a vzdušné kontroly</td>
+        </tr>
+        <tr>
+          <td>Procedurální generátor, překážky a AI drona</td>
+          <td>8 h</td>
+          <td>15 h</td>
+          <td>Laserové zaměřování a detekce stompu</td>
+        </tr>
+        <tr>
+          <td>Systém gunboots, krystaly, SafeZone a 12 upgradů</td>
+          <td>6 h</td>
+          <td>11 h</td>
+          <td>Implementace a vyvážení efektů</td>
+        </tr>
+        <tr>
+          <td>Uživatelské rozhraní, audio, testování a opravy</td>
+          <td>5 h</td>
+          <td>9 h</td>
+          <td>Zapracování podnětů od testerů</td>
+        </tr>
+        <tr>
+          <td><strong>Celkem za tým</strong></td>
+          <td><strong>24 h</strong></td>
+          <td><strong>42 h</strong></td>
+          <td>Poměr skutečnost / odhad: 1,75</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 3. POPIS HRY -->
+    <h2>3. Popis hry</h2>
+    <p>
+      <strong>Downvent</strong> je nekonečná vertikální arkáda z pohledu první
+      osoby. Hráč padá do temné šachty osvětlené lokálním bodovým světlem a s
+      rostoucí hloubkou postupně zrychluje. Úkolem je dosáhnout co největší
+      hloubky, vyhýbat se statickým i pohyblivým překážkám, likvidovat
+      hlídkující drony a sbírat krystaly pro doplňování munice a ochranného
+      štítu.
+    </p>
+    <p>
+      Průchod končí při kolizi bez aktivního štítu. Na obrazovce Game Over se
+      vyhodnotí celkové skóre podle vzorce
+      <code>hloubka [m] + krystaly × 5</code> a statistiky (nejlepší hloubka,
+      poslední pokus, počet her a souhrnná hloubka) se ukládají do souboru
+      pomocí třídy <code>BP_DropperSave</code>. Vizuální omezení výhledu
+      exponenciální mlhou doplňuje 8-bit chiptune hudba, která při průletu
+      bezpečnou zónou přechází do klidnějšího hudebního podkladu.
+    </p>
+
+    <!-- 4. HERNÍ MECHANIKY -->
+    <h2>4. Popis herních mechanik</h2>
+    <ul>
+      <li>
+        <strong
+          >Procedurální generování a správa paměti
+          (<code>BP_WellGenerator</code>, <code>BP_WellSection</code>):</strong
+        >
+        Generátor udržuje pod hráčem souvislý sloupec šachty v délce minimálně
+        60 metrů. Od hloubky 25 m se v segmentech s pravděpodobností 60 %
+        generují fialové krystaly, od 55 m pak překážky nebo drony. Segmenty
+        vzdálené více než 60 m nad hráčem jsou průběžně odstraňovány, čímž je
+        zajištěna konstantní paměťová náročnost bez ohledu na délku hry.
+      </li>
+      <li>
+        <strong
+          >Gunboots – střelba a vertikální zpětný ráz
+          (<code>BP_FirstPersonCharacter</code>,
+          <code>BP_PlayerProjectile</code>):</strong
+        >
+        Výstřel vypustí projektily ve směru aktuálního pohledu kamery a současně
+        udělí postavě svislý impuls vzhůru. Tím hráč reguluje pádovou rychlost
+        před úzkými průlety a ničí drony v dráze letu. Základní kapacita
+        zásobníku je 8 nábojů.
+      </li>
+      <li>
+        <strong
+          >Krystaly a energetický štít (<code>BP_GemPickup</code>):</strong
+        >
+        Každý sebraný krystal doplní jeden náboj do gunboots a zvýší skóre o 5
+        bodů. Za každých 10 krystalů hráč získá jeden energetický štít (maximum
+        jsou 3 štíty), který pohltí jednu kolizi a aktivuje dočasnou 1,2s
+        nezranitelnost.
+      </li>
+      <li>
+        <strong
+          >Překážky a chování drona (<code>BP_Obstacle_Beam</code>,
+          <code>_Block</code>, <code>_Fan</code>,
+          <code>BP_Obstacle_Drone</code>):</strong
+        >
+        Statické a rotující překážky doplňuje dron řízený třístavovým laserovým
+        automatem (hlídkování, žluté zaměření cíle, červené uzamčení a výstřel
+        projektilu <code>BP_DroneProjectile</code>). Drona lze zničit střelbou
+        nebo dopadem shora na jeho horní část (<em>stomp</em>), což hráče odrazí
+        vzhůru a uvolní krystal.
+      </li>
+      <li>
+        <strong
+          >Bezpečná zóna a systém vylepšení (<code>BP_SafeZone</code>):</strong
+        >
+        V náhodných rozestupech (přibližně 95–180 m) je generována kruhová
+        bezpečná zóna rozdělená do čtyř kvadrantů. Při průletu se zpomalí čas i
+        pádová rychlost a hráč si volbou kvadrantu vybere jedno ze čtyř náhodně
+        vylosovaných vylepšení z celkové sady 12 upgradů:
+      </li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 17%">Název</th>
+          <th style="width: 33%">Funkce</th>
+          <th style="width: 17%">Název</th>
+          <th style="width: 33%">Funkce</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Multi Shot</strong></td>
+          <td>Zvýší počet projektilů na 3 a následně 5 (dále +2 MaxAmmo).</td>
+          <td><strong>Auto Regen</strong></td>
+          <td>Průběžné automatické dobíjení munice během pádu.</td>
+        </tr>
+        <tr>
+          <td><strong>Overclock</strong></td>
+          <td>Zvýší kadenci střelby o 15 %.</td>
+          <td><strong>Heavy Slug</strong></td>
+          <td>Zvětší poloměr detekce zásahu a rychlost projektilů.</td>
+        </tr>
+        <tr>
+          <td><strong>Extra Ammo</strong></td>
+          <td>Zvýší kapacitu zásobníku o 3 náboje a ihned jej doplní.</td>
+          <td><strong>Low Gravity</strong></td>
+          <td>Sníží gravitační zrychlení postavy o 12 %.</td>
+        </tr>
+        <tr>
+          <td><strong>Hover Boost</strong></td>
+          <td>Zvýší zpětný ráz při výstřelu pro účinnější brzdění.</td>
+          <td><strong>Compact</strong></td>
+          <td>Zmenší poloměr kolizní kapsle hráče o 12 %.</td>
+        </tr>
+        <tr>
+          <td><strong>Air Control</strong></td>
+          <td>Zvýší ovladatelnost a rychlost horizontálního pohybu.</td>
+          <td><strong>EMP Stomp</strong></td>
+          <td>
+            Zničení drona dopadem vyvolá plošný výbuch ničící blízké cíle.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Energy Shield</strong></td>
+          <td>Přidá jeden energetický štít (max. 3).</td>
+          <td><strong>Air Brakes</strong></td>
+          <td>Sníží maximální pádovou rychlost o 15 %.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 5. OVLÁDÁNÍ -->
+    <h2>5. Ovládání</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 30%">Vstup</th>
+          <th style="width: 70%">Akce</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <code>W</code> / <code>A</code> / <code>S</code> / <code>D</code>
+          </td>
+          <td>
+            Horizontální pohyb v šachtě během pádu (vyhýbání se překážkám a
+            směrování do kvadrantů SafeZone).
+          </td>
+        </tr>
+        <tr>
+          <td>Pohyb myší</td>
+          <td>Rozhlížení v dolní polosféře a směrování zaměřovače.</td>
+        </tr>
+        <tr>
+          <td>Levé tlačítko myši / <code>Mezerník</code></td>
+          <td>
+            Výstřel z gunboots ve směru zaměřovače a aktivace zpětného rázu
+            vzhůru.
+          </td>
+        </tr>
+        <tr>
+          <td><code>Esc</code></td>
+          <td>Ukončení relace v editoru.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 6. VÝSLEDKY ZE VZÁJEMNÉHO TESTOVÁNÍ -->
+    <h2>6. Výsledky ze vzájemného testování</h2>
+    <p>
+      Během společného testování se spolužáky byly identifikovány tři klíčové
+      nedostatky v hratelnosti a čitelnosti herního rozhraní, které byly
+      následně upraveny přímo v logice projektu:
+    </p>
+
+    <div class="test-entry">
+      <h3>
+        6.1 Nedostatečný čas na přečtení upgradů v SafeZone při vyšší rychlosti
+      </h3>
+      <p>
+        <strong>Zjištění:</strong> Maximální pádová rychlost roste s hloubkou až
+        na <code>3200 cm/s</code>. Pevná časová dilatace
+        <code>0,55×</code> nebyla při vysokých rychlostech dostatečná a hráči
+        proletěli zónou dříve, než stihli přečíst popisy všech čtyř kvadrantů.
+      </p>
+      <p>
+        <strong>Řešení:</strong> Aktivační vzdálenost zóny v
+        <code>BP_SafeZone</code> byla zvětšena ze 14 m na 22 m před prstencem.
+        Funkce <code>UpdateTerminalVelocity</code> v
+        <code>BP_WellGenerator</code> nově při pobytu v SafeZone zastropuje
+        maximální rychlost na <code>700 cm/s</code> a v
+        <code>BP_DropperGameMode</code> byla doplněna funkce
+        <code>ClampEnterSafeZoneVelocity</code>, která při vstupu okamžitě omezí
+        svislou složku rychlosti na <code>-700 cm/s</code> při zachování pohybu
+        do stran.
+      </p>
+    </div>
+
+    <div class="test-entry">
+      <h3>6.2 Nesoulad mezi rozhlížením myší a směrem střelby</h3>
+      <p>
+        <strong>Zjištění:</strong> Hráč se mohl myší rozhlížet šikmo po šachtě,
+        avšak střely z gunboots vždy směřovaly pevně po ose <code>-Z</code> pod
+        postavu a v uživatelském rozhraní chyběl zaměřovač.
+      </p>
+      <p>
+        <strong>Řešení:</strong> Funkce <code>FireGunboots</code>,
+        <code>SpawnGunbootBullet</code> a logika
+        <code>BP_PlayerProjectile</code> byly upraveny tak, aby projektily
+        startovaly před kamerou a letěly ve směru pohledu kamery (rozptyl při
+        vylepšení <em>Multi Shot</em> probíhá podél osy
+        <code>RightVector</code>). Zpětný ráz zůstal čistě vertikální, aby
+        nenarušoval směrové ovládání přes <code>WASD</code>, a do widgetu
+        <code>WBP_HUD</code> byl doplněn středový zaměřovač.
+      </p>
+    </div>
+
+    <div class="test-entry">
+      <h3>6.3 Čitelnost útoku drona v mlze a střelba skrz SafeZone</h3>
+      <p>
+        <strong>Zjištění:</strong> V husté mlze bylo při rychlém pádu obtížné
+        odhadnout okamžik výstřelu drona; navíc hrozil zásah hráče v průběhu
+        výběru upgradu.
+      </p>
+      <p>
+        <strong>Řešení:</strong> V <code>BP_Obstacle_Drone</code> byla zavedena
+        dvoustupňová vizuální signalizace (žlutý zaměřovací paprsek následovaný
+        krátkým červeným uzamčením před výstřelem) a v metodě
+        <code>CanEngagePlayer</code> byla doplněna kontrola blokující palbu
+        drona přes aktivní <code>BP_SafeZone</code>.
+      </p>
+    </div>
+
+    <!-- 7. DALŠÍ (ZNÁMÉ CHYBY A OMEZENÍ) -->
+    <h2>7. Další (známé chyby a omezení)</h2>
+    <ul>
+      <li>
+        <strong>Nezávislé generování sousedních překážek:</strong> Jednotlivé
+        10m segmenty šachty generují překážky samostatně s náhodnou rotací, což
+        může ojediněle vytvořit těsnou kombinaci dvou po sobě jdoucích překážek.
+      </li>
+      <li>
+        <strong>Absence pauzovacího menu:</strong> Během aktivního pádu není k
+        dispozici samostatné menu pauzy pro dočasné pozastavení hry nebo návrat
+        do hlavního menu bez ukončení běhu.
+      </li>
+      <li>
+        <strong>Chybějící indikátor vzdálenosti k SafeZone:</strong> Rozestup
+        bezpečných zón je náhodný (95–180 m) a HUD neinformuje o zbývající
+        vzdálenosti k další zóně.
+      </li>
+    </ul>
+
+    <!-- 8. ODKAZ NA GIT -->
+    <h2>8. Odkaz na Git repozitář</h2>
+    <p>
+      Kompletní zdrojový projekt včetně složky <code>SourceArt</code> a této
+      dokumentace bude zpřístupněn v Git repozitáři (veřejném nebo s uděleným
+      přístupem pro vyučujícího):
+    </p>
+    <div class="git-ref">
+      <a
+        href="https://github.com/vojtiskof/downvent"
+        style="color: #111827; text-decoration: none"
+        >https://github.com/vojtiskof/downvent</a
+      >
+    </div>
+  </body>
+</html>
